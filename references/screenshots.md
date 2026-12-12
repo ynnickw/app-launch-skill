@@ -1,5 +1,9 @@
 # Store screenshots
 
+Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews.
+
+Use `model3D` for new devices and frame changes. Choose a catalog model and finish, with all three rotations set to zero for a straight-on view. Phones can also use a calibrated `handheld-<id>` pose. Use `variant3D: "none"` for frameless UI. Keep existing Classic 2D frames on unrelated edits. Never add one by clearing `model3D`, using `flat`, or supplying a device ID alone.
+
 ## Build a story from the actual app
 
 1. Confirm the store, device families, locales, and target audience. Compare how
@@ -36,13 +40,18 @@
   the variant. Use `apply_screenshot_style` when the user supplies an explicit
   template choice outside the picker. Verify the generated screen order and
   source assignments against the planned story. The catalog can sort source
-  files for caching. Use the editor or a fresh layout read/save to reorder
-  slides if needed.
+  files for caching. After a fresh read, use `transform_layout` with a screen
+  `reorder` operation and the ordered screen IDs if needed.
 - **Edit.** Read `get_editing_reference` for `screenshots` and `get_layout` for the
-  exact variant and language. Use `transform_layout` with its fresh read receipt
-  for scoped changes. Use `save_layout` when the edit requires full layouts and
-  preserve the other device families and per-size overrides. Resolve the actual
-  screen and node IDs before editing. User screen numbers usually start at 1.
+  exact variant and language. Use `browse_editor_catalog` and `preview_editor_catalog`
+  to browse and visually inspect available 3D device angles/finishes, 82 calibrated
+  handheld poses (164 with `-mirrored`), Widescreen TV, 182 vector design elements
+  (`annotationId`), 31 curated illustration elements (`curatedElementId`), 6 social
+  proof presentations, standalone flat UI spotlights, and artwork effects before
+  choosing IDs. Use `transform_layout` with its fresh read receipt for scoped changes.
+  Use `save_layout` when the edit requires full layouts and preserve the other device
+  families and per-size overrides. Resolve the actual screen and node IDs before
+  editing. User screen numbers usually start at 1.
 - **Localize.** Check `list_translations` and pass the chosen `variantId` to
   `translate_layouts` for new locales. Use a scoped edit for a correction to
   existing translated copy. Retranslation can replace format-specific edits.
@@ -54,8 +63,12 @@
   exact frame map for each locale. Use `null` for a frame that should keep its image. Preview again if the
   layout changes. Use a scoped frame edit or the dashboard when the guarded
   apply flow is unavailable.
-- **Review and deliver.** Inspect `preview_screenshots` for the changed
-  languages and actual display formats. For final files, check
+- **Review and deliver.** By default in widget hosts, `get_layout`,
+  `transform_layout`, and `save_layout` render client-side in the preview widget
+  and can supply a `snapshotId` — inspect it with `view_review_snapshot` instead of
+  triggering server renders. Only fall back to `preview_screenshots` (scoped to
+  the changed `screens`) in hosts without widget snapshots or when verifying a
+  specific export display size. For final files, check
   `list_export_formats` and plan access, request `render_screenshots` with explicit
   formats and languages, and poll `get_release_render` to completion. Deliver
   the completed artifact and check its format, dimensions, and screen order.

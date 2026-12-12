@@ -27,6 +27,7 @@ has not specified another editor.
 
 | Requested work | Guide |
 | --- | --- |
+| Inspect visual options, edit specific layers or screens, and review the result | [Editor workflow](references/editor.md) |
 | Design, revise, or localize App Store or Google Play screenshots | [Store screenshots](references/screenshots.md) |
 | Plan or make an app promo, App Store App Preview, or device demo | [Promo videos](references/promo-video.md) |
 | Create social posts, Stories, banners, ads, or a store feature graphic | [Social graphics](references/graphics.md) |

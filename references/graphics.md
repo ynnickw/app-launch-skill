@@ -1,5 +1,9 @@
 # Social graphics for apps
 
+Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews.
+
+Use `model3D` for new devices and frame changes. Choose a catalog model and finish, with all three rotations set to zero for a straight-on view. Phones can also use a calibrated `handheld-<id>` pose. Use `variant3D: "none"` for frameless UI. Keep existing Classic 2D frames on unrelated edits. Never add one by clearing `model3D`, using `flat`, or supplying a device ID alone.
+
 ## Design for the placement
 
 - Choose what the image should accomplish and where it will appear. A launch
@@ -45,7 +49,10 @@
   `translate_graphics`. That tool translates layout text. To localize the UI
   inside a graphic, bind the matching screenshot in the target language and
   format. Use targeted edits to preserve a manually composed translation.
-  Request `render_graphics` in preview mode for the relevant
-  layouts and inspect the resulting images. For delivery, render in export
+  By default in widget hosts, `get_graphics`, `get_graphics_format`,
+  `save_graphics`, `save_graphics_format`, and `transform_graphics` render
+  client-side in the preview widget and can supply a `snapshotId` for
+  `view_review_snapshot`. Only fall back to server-rendered `render_graphics`
+  in preview mode when no widget snapshot is available. For delivery, render in export
   mode and verify the native size and file type for each placement, including
   App Store header and search creatives if requested.
