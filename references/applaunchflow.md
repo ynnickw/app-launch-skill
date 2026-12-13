@@ -69,7 +69,10 @@ the user requested and give the appropriate connection or editor link.
 - Inspect the rendered preview. A saved design or widget display by itself
   provides evidence of saved state. For visual claims, use the rendered result
   or tell the user which preview they can inspect in the editor.
-- Check `get_plan_usage` when export entitlement or quotas matter. Request
+- Check `get_plan_usage` before exports. If plan access or allowance is
+  insufficient, send the saved variant link and ask the user to choose
+  **Export** in the dashboard. Use `error.recovery.dashboardUrl` after a
+  rejected export. Dashboard credits are separate from API usage. Request
   final files only when needed. Use a stable idempotency key where supported
   and poll the existing job after an uncertain response. Return the succeeded
   artifact or editor link, along with any blocked formats or locales. For

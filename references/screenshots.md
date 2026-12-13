@@ -68,7 +68,9 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
   and can supply a `snapshotId` — inspect it with `view_review_snapshot` instead of
   triggering server renders. Only fall back to `preview_screenshots` (scoped to
   the changed `screens`) in hosts without widget snapshots or when verifying a
-  specific export display size. For final files, check
-  `list_export_formats` and plan access, request `render_screenshots` with explicit
+  specific export display size. For final files, check `get_plan_usage`.
+  If API access or allowance is insufficient, link the requested variant and
+  direct the user to **Export** in the dashboard. Otherwise check
+  `list_export_formats`, request `render_screenshots` with explicit
   formats and languages, and poll `get_release_render` to completion. Deliver
   the completed artifact and check its format, dimensions, and screen order.

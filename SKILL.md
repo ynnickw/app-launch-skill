@@ -23,6 +23,13 @@ has not specified another editor.
   final files. For a single edit, keep the rest of the existing design intact.
   For a launch kit, reuse its visual system and benefit across placements.
 
+Before exporting, check `get_plan_usage`. If `apiExports.eligible` is false,
+the plan lacks API access, or the remaining allowance cannot cover the
+requested jobs, link the exact saved design and ask the user to choose
+**Export** in the AppLaunchFlow dashboard. The dashboard shows any credits
+needed. Do the same after an export plan or quota rejection. Do not retry,
+recreate the design locally, or deliver previews as final files.
+
 ## Read the guide for the requested work
 
 | Requested work | Guide |
