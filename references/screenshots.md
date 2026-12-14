@@ -1,6 +1,6 @@
 # Store screenshots
 
-Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. Prefer `preview_layout_local` for unsaved drafts and `get_layout` with a language and `previewOnly:true` for saved screens in widget hosts. Use `preview_layout` and `preview_screenshots` for server images when needed. Both server tools share a daily limit.
+Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. Use `preview_layout` with a full unsaved `layout` or a saved `variantId` for client-side previews.
 
 Use `model3D` for new devices and frame changes. Choose a catalog model and finish, with all three rotations set to zero for a straight-on view. Phones can also use a calibrated `handheld-<id>` pose. Use `variant3D: "none"` for frameless UI. Keep existing Classic 2D frames on unrelated edits. Never add one by clearing `model3D`, using `flat`, or supplying a device ID alone.
 
@@ -65,10 +65,8 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
   apply flow is unavailable.
 - **Review and deliver.** By default in widget hosts, `get_layout`,
   `transform_layout`, and `save_layout` render client-side in the preview widget
-  and can supply a `snapshotId` — inspect it with `view_review_snapshot` instead of
-  triggering server renders. Only fall back to `preview_screenshots` (scoped to
-  the changed `screens`) in hosts without widget snapshots or when verifying a
-  specific export display size. For final files, check `get_plan_usage`.
+  and can supply a `snapshotId`. Inspect it with `view_review_snapshot`. Without
+  widget support, share the editor link and disclose the missing visual check. For final files, check `get_plan_usage`.
   If API access or allowance is insufficient, link the requested variant and
   direct the user to **Export** in the dashboard. Otherwise check
   `list_export_formats`, request `render_screenshots` with explicit
