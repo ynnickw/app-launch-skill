@@ -24,8 +24,8 @@ Code, Cursor, and other agents. [Supported agents](https://github.com/vercel-lab
   write the captions, and adapt the set for the intended store, device,
   and locale. [Screenshot guide](references/screenshots.md)
 - **Custom screenshot designs.** Turn real UI, artwork and branded typography
-  into editable App Store sets. On connectors with `compose_screenshot_layout`,
-  start from 20 art directions and recolor the included decorations.
+  into editable App Store and Google Play sets. Use dashboard templates,
+  gallery directions and the same illustrations as the editor.
   [Custom screenshot guide](references/custom-screenshots.md)
 - **Promo and device videos.** Plan a walkthrough from real app footage,
   build a social promo, or animate a device using your app's screens.
