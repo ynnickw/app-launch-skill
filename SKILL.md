@@ -23,6 +23,12 @@ has not specified another editor.
   final files. For a single edit, keep the rest of the existing design intact.
   For a launch kit, reuse its visual system and benefit across placements.
 
+In widget hosts, inspect saved screenshots with `get_layout` using the
+language and `previewOnly:true`. For unsaved options use `preview_layout_local`
+when available. Both draw up to six screens locally. Omit `previewOnly` when
+reading for an edit. If the server preview allowance runs out, switch to
+the widget or dashboard and respect the reported reset time.
+
 Before exporting, check `get_plan_usage`. If `apiExports.eligible` is false,
 the plan lacks API access, or the remaining allowance cannot cover the
 requested jobs, link the exact saved design and ask the user to choose
