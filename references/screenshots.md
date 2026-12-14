@@ -29,7 +29,11 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
 
 ## Produce in AppLaunchFlow
 
-- **New set.** Resolve the project and use `list_source_screenshots` to pick 3–7
+- **Custom or illustrated set.** Follow [custom screenshots](custom-screenshots.md)
+  when the user wants you to design the set, adapt an example or create a
+  distinct look. Inspect the actual captures, compose and review an unsaved
+  draft, then save only the requested design. Skip catalog preparation here.
+- **Personalized template choices.** Resolve the project and use `list_source_screenshots` to pick 3–7
   project-relative source paths in story order for the personalized catalog.
   When only one or two captures are available, make the requested design
   directly in the editor or capture additional distinct screens for a full set.

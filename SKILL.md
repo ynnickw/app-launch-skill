@@ -1,6 +1,6 @@
 ---
 name: applaunchflow
-description: Plan, capture, create, and refine mobile app launch assets. Use for App Store and Google Play screenshot sets, app promo videos, animated device demos, social launch graphics, or localized screenshot capture from SwiftUI and Flutter iOS apps.
+description: Plan, capture, create, and refine mobile app launch assets. Use for original, illustrated or template-based App Store and Google Play screenshot sets, app promo videos, animated device demos, social launch graphics, or localized screenshot capture from SwiftUI and Flutter iOS apps.
 ---
 
 # App Launch
@@ -41,7 +41,8 @@ recreate the design locally, or deliver previews as final files.
 | Requested work | Guide |
 | --- | --- |
 | Inspect visual options, edit specific layers or screens, and review the result | [Editor workflow](references/editor.md) |
-| Design, revise, or localize App Store or Google Play screenshots | [Store screenshots](references/screenshots.md) |
+| Art-direct an original or illustrated set, adapt a gallery example, or compare custom drafts | [Custom screenshots](references/custom-screenshots.md) |
+| Browse personalized templates, revise, or localize App Store or Google Play screenshots | [Store screenshots](references/screenshots.md) |
 | Plan or make an app promo, App Store App Preview, or device demo | [Promo videos](references/promo-video.md) |
 | Create social posts, Stories, banners, ads, or a store feature graphic | [Social graphics](references/graphics.md) |
 | Capture fresh SwiftUI or Flutter iOS screens or isolated SwiftUI elements | [Screenshot capture](references/capture.md) |

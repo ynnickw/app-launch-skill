@@ -56,10 +56,12 @@ the user requested and give the appropriate connection or editor link.
 
 ## Review designs and return results
 
-- Start a new generation only when the user wants new options. In clients
+- For original screenshot compositions, follow the [custom design guide](custom-screenshots.md).
+  Use `preview_layout` to inspect drafts without creating a variant.
+- Start a new catalog generation only when the user wants template choices. In clients
   that separate preparation from displaying a gallery, present the prepared
-  picker or browser link before waiting for the user's choice. For a drafts
-  request, stop at the gallery or show local previews before selection.
+  picker or browser link before waiting for the user's choice. For a browsing
+  request, stop at the gallery before selection.
   Confirming a screenshot style saves and activates the new variant.
   Retain the old variant and keep its active status when the user requests it.
   Once a picker has saved the choice, verify it through the returned variant.
