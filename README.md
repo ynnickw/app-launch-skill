@@ -33,6 +33,9 @@ Code, Cursor, and other agents. [Supported agents](https://github.com/vercel-lab
 - **Social graphics.** Create a launch post, feature announcement, Story, or
   banner with a composition made for each placement.
   [Graphics guide](references/graphics.md)
+- **Project workflows.** Check project status, manage variants, revise listing text,
+  track keywords, update website drafts and recover existing exports.
+  [Project guide](references/project-workflows.md)
 - **Raw app captures.** Build a reusable simulator capture workflow for SwiftUI
   or Flutter iOS apps. Capture localized screens and render isolated SwiftUI
   components when useful. [Capture templates and guide](references/capture.md)

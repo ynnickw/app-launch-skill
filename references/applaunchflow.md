@@ -17,7 +17,7 @@ unavailable, continue with any local preparation, copy, or storyboard work
 the user requested and give the appropriate connection or editor link.
 
 1. Use `list_projects` and `get_project` to resolve the user's project. Reuse the
-   matching project. Create one only when a new project fits the request.
+   matching project. Use the [project guide](project-workflows.md) for cross-feature work. Create one only when a new project fits the request.
 2. For edits, use `list_variants` with the requested content type and retain
    the returned variant ID throughout. Keep the target locale, store,
    device family, and format explicit wherever the schema supports them.
@@ -30,7 +30,8 @@ the user requested and give the appropriate connection or editor link.
 ## Bring in real source assets
 
 - Reuse captures and clips from `list_assets`, `list_source_screenshots`, and
-  `list_video_recordings`. Keep project-relative asset paths in the order you
+  `list_video_recordings`. If the asset list is truncated, pass `nextOffset` as
+  `offset` before concluding a file is missing. Keep project-relative asset paths in the order you
   want the product to be shown. Use the paths returned by tools for bindings.
 - Transfer local files through the AppLaunchFlow asset uploader or an
   authorized transfer supported by the host. The hosted `upload_screenshots`

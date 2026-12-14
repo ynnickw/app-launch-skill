@@ -47,7 +47,8 @@
   candidate picker or browser link and let the user choose. Picker confirmation
   saves the chosen variant. Use `apply_promo_video_candidate` only for an
   explicit choice supplied outside the picker. Reuse the current candidates
-  when revisiting them.
+  when revisiting them. Resume an existing preparation with
+  `get_promo_video_generation` using the project and generation job IDs.
 - **Device demo in AppLaunchFlow.** Find matching captures with `list_source_screenshots` or
   clips with `list_video_recordings`. Use recording metadata to confirm the
   clip length and rendering support. Create a device-only video with
@@ -60,8 +61,14 @@
   settings, and IDs, and pass the fresh receipt. Use `translate_promo_video`
   for new languages and the normal edit flow for corrections to an existing
   locale.
-- **Review and export.** Inspect `preview_promo_video` frames at the relevant
-  scenes and times. Verify continuous motion and sound in playback. Check plan
+- **Explore motion.** Use `plan_promo_motion` on a saved variant to inspect
+  an unsaved proposal. Compare with a fresh read before applying an authorized
+  change. Preserve intervening edits.
+- **Review and export.** Use `review_promo_video` for the saved video. For a
+  review or proposal, pass its returned `review` to `view_review_snapshot`.
+  Inspect the actual frames. If the host cannot run the widget, share the
+  editor link. Reserve `preview_promo_video` for an explicitly requested
+  server still. Verify continuous motion and sound in playback. Check plan
   access and the live export limits before using `export_promo_video`. The
   hosted video export currently requires a visible duration under 30 seconds.
   Poll `get_promo_video_export` for the final file. Choose the export category
