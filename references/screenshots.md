@@ -70,7 +70,8 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
 - **Review and deliver.** By default in widget hosts, `get_layout`,
   `transform_layout`, and `save_layout` render client-side in the preview widget
   and can supply a `snapshotId`. Inspect it with `view_review_snapshot`. Without
-  widget support, share the editor link and disclose the missing visual check. For final files, check `get_plan_usage`.
+  widget support use `preview_layout` with `browserPreview:true` and open
+  the private link once in a browser. If both paths fail, share the editor link and disclose the missing visual check. For final files, check `get_plan_usage`.
   If API access or allowance is insufficient, link the requested variant and
   direct the user to **Export** in the dashboard. Otherwise check
   `list_export_formats`, request `render_screenshots` with explicit

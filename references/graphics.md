@@ -52,7 +52,8 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
   By default in widget hosts, `get_graphics`, `get_graphics_format`,
   `save_graphics`, `save_graphics_format`, and `transform_graphics` render
   client-side in the preview widget and can supply a `snapshotId` for
-  `view_review_snapshot`. Only fall back to server-rendered `render_graphics`
-  in preview mode when no widget snapshot is available. For delivery, render in export
+  `view_review_snapshot`. Without a widget use `get_graphics_format` with
+  `browserPreview:true` and inspect the private link locally. Only fall back to server-rendered `render_graphics`
+  in preview mode when neither client preview works. For delivery, render in export
   mode and verify the native size and file type for each placement, including
   App Store header and search creatives if requested.

@@ -34,14 +34,21 @@ For new framed phone, tablet and desktop designs, use the dashboard's
 unrelated edits. Use the [editor guide](references/editor.md) for Pexels,
 Unsplash, panoramic backgrounds and visual comparisons.
 
-When the live schema supports `review: true`, request it on `preview_layout`
+On widget hosts with app tool calls, request `review: true` on `preview_layout`
 or `get_graphics_format` for visual inspection. Provide the returned
 `data.review` object unchanged to `view_review_snapshot`. Inspect the PNG
-before describing a result. A preview reference does not confirm rendering.
+before describing a result. Retrieval deletes the temporary PNG immediately.
+A preview reference does not confirm rendering.
+
+Without a widget, if the tool supports `browserPreview: true`, use that instead
+of `review`. Open `data.previewUrl` once in a private WebGL browser within five
+minutes. Anyone with the link can redeem it. Never share it or use a link
+scanner. Inspect each image when `main[data-preview-state="ready"]` appears.
+Disclose approximate fonts or errors. Request a fresh preview after a reload.
 
 Use `preview_layout` for screenshot inspection. Pass `projectId` with a saved
 `variantId` or an unsaved `layout`. Omit both to inspect the active variant.
-The widget renders up to six screens locally. Without widget support, share
+The widget renders up to six screens locally. If neither preview works, share
 the editor link for saved designs or explain that the draft could not be
 reviewed. Never export or save a design to get a preview.
 
