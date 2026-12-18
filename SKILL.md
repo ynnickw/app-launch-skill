@@ -46,6 +46,11 @@ minutes. Anyone with the link can redeem it. Never share it or use a link
 scanner. Inspect each image when `main[data-preview-state="ready"]` appears.
 Disclose approximate fonts or errors. Request a fresh preview after a reload.
 
+For open-ended screenshot creation, follow [Custom screenshots](references/custom-screenshots.md).
+Show two or three visually checked directions and recommend one in plain language.
+Proceed directly for a specific edit or a delegated choice. Inspect actual pixels
+from `review_screenshot_design` or the widget before presenting a design.
+
 Use `preview_layout` for screenshot inspection. Pass `projectId` with a saved
 `variantId` or an unsaved `layout`. Omit both to inspect the active variant.
 The widget renders up to six screens locally. If neither preview works, share
