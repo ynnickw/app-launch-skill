@@ -64,7 +64,7 @@ recreate the design locally, or deliver previews as final files.
 | Requested work | Guide |
 | --- | --- |
 | Inspect visual options, edit specific layers or screens, and review the result | [Editor workflow](references/editor.md) |
-| Art-direct an original or illustrated set, adapt a gallery example, or compare custom drafts | [Custom screenshots](references/custom-screenshots.md) |
+| Art-direct an original or illustrated set with a brand profile, inspiration research and design review, adapt a gallery example, or compare custom drafts | [Custom screenshots](references/custom-screenshots.md) |
 | Browse personalized templates, revise, or localize App Store or Google Play screenshots | [Store screenshots](references/screenshots.md) |
 | Plan or make an app promo, App Store App Preview, or device demo | [Promo videos](references/promo-video.md) |
 | Create social posts, Stories, banners, ads, or a store feature graphic | [Social graphics](references/graphics.md) |
