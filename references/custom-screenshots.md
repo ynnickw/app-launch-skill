@@ -36,8 +36,9 @@ this section.
    personality, headline font, device treatment and artwork stance. Use inferred choices provisionally. Only when authorized, `save_design_profile` with `source: "user"` for
    confirmed values. Read it again in later sessions and for every variant.
 2. Call `search_screenshot_inspiration` with the app's purpose and the
-   desired look, for example `"biological age and lab results, premium,
-   clinical"`. Inspect the actual images. For a promising result, use its
+   desired look, written in English whatever language the user writes in,
+   for example `"biological age and lab results, premium, clinical"`. The
+   search matches design and purpose, not screenshot copy. Inspect the actual images. For a promising result, use its
    `appId` and zero-based `matchedScreen` (default 0) in `similarTo`. The
    default balances app purpose and layout. Use `mode: "purpose"` to study
    peers or `mode: "design"` for composition across categories. Check
