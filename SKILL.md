@@ -47,6 +47,7 @@ scanner. Inspect each image when `main[data-preview-state="ready"]` appears.
 Disclose approximate fonts or errors. Request a fresh preview after a reload.
 
 For open-ended screenshot creation, follow [Custom screenshots](references/custom-screenshots.md).
+Begin each concept from a dashboard template as a reference, then reshape it freely.
 Show two or three visually checked directions and recommend one in plain language.
 Proceed directly for a specific edit or a delegated choice. Inspect actual pixels
 from `review_screenshot_design` or the widget before presenting a design.

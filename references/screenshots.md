@@ -32,7 +32,7 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
 - **Custom or illustrated set.** Follow [custom screenshots](custom-screenshots.md)
   when the user wants you to design the set, adapt an example or create a
   distinct look. Inspect the actual captures, compose and review an unsaved
-  draft, then save only the requested design. Skip catalog preparation here.
+  draft, then save only the requested design. Begin each concept from a dashboard template as a loose reference, without the template picker.
 - **Personalized template choices.** Resolve the project and use `list_source_screenshots` to pick 3–7
   project-relative source paths in story order for the personalized catalog.
   When only one or two captures are available, make the requested design
