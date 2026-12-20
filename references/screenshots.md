@@ -1,6 +1,6 @@
 # Store screenshots
 
-Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. Use `preview_layout` with a full unsaved `layout` or a saved `variantId` for client-side previews.
+Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. Inspect the stitched JPEG from `preview_screenshot_set` first. Resume pending requests with only `projectId` and `previewId`. Use `preview_layout` with a full unsaved `layout` or a saved `variantId` for client-side previews.
 
 Use `model3D` for new devices and frame changes. Choose a catalog model and finish, with all three rotations set to zero for a straight-on view. Phones can also use a calibrated `handheld-<id>` pose. Use `variant3D: "none"` for frameless UI. Keep existing Classic 2D frames on unrelated edits. Never add one by clearing `model3D`, using `flat`, or supplying a device ID alone.
 

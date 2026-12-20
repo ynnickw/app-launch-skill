@@ -34,6 +34,8 @@ For new framed phone, tablet and desktop designs, use the dashboard's
 unrelated edits. Use the [editor guide](references/editor.md) for Pexels,
 Unsplash, panoramic backgrounds and visual comparisons.
 
+Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume pending jobs with only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
+
 On widget hosts with app tool calls, request `review: true` on `preview_layout`
 or `get_graphics_format` for visual inspection. Provide the returned
 `data.review` object unchanged to `view_review_snapshot`. Inspect the PNG
@@ -52,11 +54,7 @@ Show two or three visually checked directions and recommend one in plain languag
 Proceed directly for a specific edit or a delegated choice. Inspect actual pixels
 from `review_screenshot_design` or the widget before presenting a design.
 
-Use `preview_layout` for screenshot inspection. Pass `projectId` with a saved
-`variantId` or an unsaved `layout`. Omit both to inspect the active variant.
-The widget renders up to six screens locally. If neither preview works, share
-the editor link for saved designs or explain that the draft could not be
-reviewed. Never export or save a design to get a preview.
+If both previews fail, link the saved design or disclose that the draft could not be reviewed. Never save or export for inspection.
 
 Before exporting, check `get_plan_usage`. If `apiExports.eligible` is false,
 the plan lacks API access, or the remaining allowance cannot cover the
