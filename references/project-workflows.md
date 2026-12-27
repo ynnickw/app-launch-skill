@@ -16,7 +16,7 @@ Use `list_variants` for the relevant content type. Each type has its own IDs.
 | screenshots | `list_translations`, then `get_layout` with the exact saved language |
 | socialGraphics | `get_graphics`, then `get_graphics_format` for the intended language and size |
 | promoVideo | `get_promo_video` for the selected language, including device demos |
-| asoCopy | `get_store_listing` for source text and translations |
+| asoCopy | `get_store_listing` for source text, with `languages` for translations |
 | website | `get_website` for the saved document and revision |
 | appIcon | Check the variant and open Icon Composer for artwork edits |
 
@@ -33,20 +33,15 @@ Use `translate_store_listing` for new languages. Re-translation may overwrite
 manual copy. Use `generate_store_listing` only when a new draft is wanted.
 Publishing requires the store workflow in the dashboard.
 
-Resolve the linked store app with `get_project`. Check `list_keywords` and
-`list_keyword_competitors` by market. Use `get_keyword_history` for rank
+Follow the [ASO workflow](aso.md) for research and tracking. Check `list_keywords` and
+`get_competitors` by market. Use `get_keyword_history` for rank
 history. Suggestions do not start tracking. Add or remove only requested
 entries, then verify the resulting lists. Editing listing metadata and
 changing tracking are separate operations.
 
-## Website drafts
+## Website Studio
 
-Read the website variant. Use `save_website_pages` for specified legal,
-support, link and SEO fields. Empty strings clear fields. Use
-`save_website_custom_page` for one Markdown page by slug. Pass the inspected
-`updatedAt` as `expectedUpdatedAt` where supported. On conflict re-read
-and reconcile. Verify with `get_website`. Check both `isPublished` and
-`hasUnpublishedChanges`. Share Website Studio for site creation, design, domains or publishing.
+See [Website Studio](website.md) for drafts, launch settings, publication, domains, analytics and waitlists.
 
 ## Resume and verify
 

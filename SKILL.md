@@ -1,6 +1,6 @@
 ---
 name: applaunchflow
-description: Plan, capture, create, and refine mobile app launch assets and manage AppLaunchFlow projects, variants, store listings, keyword tracking, website drafts and exports. Use for original, illustrated or template-based App Store and Google Play screenshot sets, app promo videos, animated device demos, social launch graphics, or localized screenshot capture from SwiftUI and Flutter iOS apps.
+description: Plan, capture, create, and refine mobile app launch assets and manage AppLaunchFlow projects, variants, store listings, keyword tracking, websites and exports. Use for original, illustrated or template-based App Store and Google Play screenshot sets, app promo videos, animated device demos, social launch graphics, or localized screenshot capture from SwiftUI and Flutter iOS apps.
 ---
 
 # App Launch
@@ -73,7 +73,9 @@ recreate the design locally, or deliver previews as final files.
 | Plan or make an app promo, App Store App Preview, or device demo | [Promo videos](references/promo-video.md) |
 | Create social posts, Stories, banners, ads, or a store feature graphic | [Social graphics](references/graphics.md) |
 | Capture fresh SwiftUI or Flutter iOS screens or isolated SwiftUI elements | [Screenshot capture](references/capture.md) |
-| Check project status, manage variants, edit store text or websites, track keywords, or recover exports | [Project workflows](references/project-workflows.md) |
+| Research or track keywords, competitors, store listings and ASO impact | [ASO](references/aso.md) |
+| Design, translate, preview or publish websites, manage domains or check signups | [Website Studio](references/website.md) |
+| Check project status, manage variants, edit store text or recover exports | [Project workflows](references/project-workflows.md) |
 | Connect to AppLaunchFlow, find a project, transfer assets, or recover a job | [AppLaunchFlow production workflow](references/applaunchflow.md) |
 
 ## Produce and review
