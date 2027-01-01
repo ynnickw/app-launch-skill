@@ -9,7 +9,7 @@
 
 ## Compare unsaved screenshot drafts
 
-Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume pending jobs with only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
+Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume with `get_screenshot_preview` using only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
 
 Keep each candidate in memory. Start with a complete Layout from the editing reference or copy one device layout from `get_layout`. For example, copy `data.layout.mobile_layout` and change the headline on that copy. Do not send the translation wrapper.
 

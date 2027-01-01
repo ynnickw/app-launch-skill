@@ -34,7 +34,7 @@ For new framed phone, tablet and desktop designs, use the dashboard's
 unrelated edits. Use the [editor guide](references/editor.md) for Pexels,
 Unsplash, panoramic backgrounds and visual comparisons.
 
-Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume pending jobs with only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
+Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume with `get_screenshot_preview` using only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
 
 On widget hosts with app tool calls, request `review: true` on `preview_layout`
 or `get_graphics_format` for visual inspection. Provide the returned
