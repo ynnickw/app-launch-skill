@@ -58,11 +58,11 @@ this section.
    clearly its own. Vary the idea, not just the color.
    Know the whole toolbox and pick only what the concept needs:
    - 3D iPhone, Pixel, iPhone Duo (folded or unfolded), iPad and MacBook at
-     preset or free angles, 82 calibrated hand poses for iPhone, Android and
+     preset or free angles, 100 calibrated hand poses for iPhone, Android and
      Duo, Apple Watch frames, a widescreen TV, frameless UI, and Android tablet
      and desktop Play formats.
-   - Social proof as stars, score, laurel rating, laurel award, quote or
-     milestone (substantiated claims only), plus App Store and Google Play
+   - Social proof as stars, score, laurel rating, laurel award, quote, milestone,
+     review-card, review-spotlight or review-editorial (substantiated claims only), plus App Store and Google Play
      badges.
    - Magnifier spotlights, 182 vector elements, 31 curated illustrations such
      as chat bubbles, message cards, notifications, play buttons, stat cards
@@ -71,17 +71,8 @@ this section.
    Browse them with `browse_editor_catalog` and `preview_editor_catalog`, and
    use `get_editor_options` for magnifier, 3D device, handheld, text and shadow
    settings and presets before setting them by hand.
-4. For iOS phone concepts pass the template draft to `screenshot_draft` as
-   its native layout. Keep the returned draft ID and revision together. Apply
-   operations to the latest revision or fork an older one. These references
-   expire and are local to a worker. Retain the inputs for recovery.
-5. Run `review_screenshot_design` on each draft. Inspect the returned pictures.
-   When the tool returns a widget review, pass it to `view_review_snapshot`
-   or combine up to three snapshot IDs with `compare_screenshot_designs`.
-   Each snapshot can only be read once. Check spacing, hierarchy and background
-   seams at store size. Inspect magnifiers individually at detail size for
-   confusing duplicates, hidden controls and cut-off labels. Fix and render again.
-   A technical check alone cannot establish visual quality.
+4. Open the selected variant once. Batch changes in `edit_design` using the latest revision. For alternatives use `fork:true`. Use action `transform` with a nested operation for structure, including artwork, background, layer order and groups.
+5. Inspect the returned JPEG. Move the phone alone and set `followSource:true` for anchored perspective crops. Verify crop contents, seams, fingers and type at store size. Compare revisions with `preview_design`. Check the full strip before saving.
 6. Show the strongest two or three rendered options as A/B/C with short names.
    Explain the difference in one plain sentence and recommend one for the app.
    Let the person pick or mix ideas. If they delegated the decision, proceed.

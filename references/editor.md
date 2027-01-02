@@ -7,7 +7,15 @@
 - For [custom screenshot work](custom-screenshots.md), refine the personalized selection or fork. Preserve untouched layouts.
 - For an existing design, read the current state before proposing changes. Call `get_editing_reference` with feature `screenshots` or `socialGraphics` and fetch a specific `symbol` from its index when needed. Keep the real UI and its typography readable. Choose a single benefit for each slide and let the capture demonstrate it.
 
-## Compare unsaved screenshot drafts
+## Private screenshot revisions
+
+Open the selected variant once with `open_design`. Use the latest revision in `edit_design`. For an alternative use `fork:true` with the first edit. Inspect the returned JPEG. Use `preview_design` for comparisons and `allScreens:true` before delivery. Save only the selected revision when authorized.
+
+For screenshot structure, batch one nested operation per step. For example, `{"action":"transform","operation":{"type":"update_node","target":{"nodeType":"screen","screens":[0]},"changes":{"backgroundColor":"#FFEAD9"}}}`. Use the same pattern for add_node, delete_node, reorder, bring_to_front, send_to_back and replace_color. Pass changes {} for removal or stacking. Scope changes by actual IDs. Set layerGroups on layout with group id, name, screenIndex and nodeIds. Use a layout target for themeColors or v2Backdrop. Use the header target for global headers.
+
+Use `set_headline` for styled or stacked titles. Use `addIfMissing:true` only when adding a title to a textless panel. Provide richContent to choose specific emphasis. A local content change releases its link to Main. Style edits preserve links. Move the phone alone for linked perspective crops. Use `followSource:true` with rotation 0 to anchor the crop. Manual placement opts out. Inspect the source region after replacing a capture, both sides of seams and every overlap warning. For measured feedback use `review_design` with `visual:true` and matching screens.
+
+## Compare raw layouts on older hosts
 
 Inspect revisions with `preview_screenshot_set` and `projectId` plus a saved `variantId`, `draft` or complete `layout`. Resume with `get_screenshot_preview` using only `projectId` and `previewId`. Check the JPEG across neighboring screens (up to ten). Use `preview_layout` as fallback.
 
@@ -74,7 +82,7 @@ Use `browse_editor_catalog` with a section. For long lists keep the same filters
 | Artwork and proof | Use `design_elements` for illustration `annotationId` and `curated_elements` for `curatedElementId`. Use `social_proof` on rating nodes only with verified claims, quotes or scores. Never copy example claims. |
 | Theme | Check `settings_and_backgrounds`. Use layout `themeColors` for linked roles. Preserve color references and text fit rules. Discover exact families via `list_fonts`. |
 
-## Make the smallest complete edit
+## Direct edits when revision tools are unavailable
 
 1. Call `get_layout` with `generationId`, `variantId` and explicit `language`. Inspect `data.layout`. For screen seven on tablet, add `"previewLayout":"tablet","previewScreens":[6]`. This focuses the widget and leaves the editable document complete. Preview scope never restricts a write.
 2. Resolve actual screen IDs and node IDs. Tool indices start at zero. Pass the same target and returned `readReceipt` to `transform_layout`. Set `layouts` explicitly for tablet or desktop. For a single size use `formatId` alone in place of `layouts`. Re-read before each subsequent write.
@@ -96,7 +104,7 @@ Use `browse_editor_catalog` with a section. For long lists keep the same filters
 
 ## Inspect the result
 
-For a saved design, call `preview_screenshot_set` with `projectId`, `variantId` and `language`. Add `"platform":"android","displaySize":"play-high","screens":[0,1]` for the first two Google Play screens. Use **Refresh preview** if assets expire. Read `get_layout` with `generationId` before editing to obtain a fresh receipt.
+For a saved design, call `preview_screenshot_set` with `projectId`, `variantId` and `language`. Add `"platform":"android","displaySize":"play-high","screens":[0,1]` for the first two Google Play screens. Use **Refresh preview** if assets expire. For direct writes only, read `get_layout` with `generationId` to obtain a fresh receipt.
 
 Inspect the actual rendering before claiming a visual check. When the widget supplies a snapshot ID, use `view_review_snapshot`. If neither widget nor browser preview works, link the saved design in the dashboard or explain that the unsaved draft could not be inspected. Never repeat a write or export to get a preview. Check typography in the editor if a fallback font appears. Social graphics can still use `render_graphics` in preview mode.
 

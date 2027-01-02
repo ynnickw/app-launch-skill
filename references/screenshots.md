@@ -1,6 +1,6 @@
 # Store screenshots
 
-Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. Inspect the stitched JPEG from `preview_screenshot_set` first. Resume with `get_screenshot_preview` using only `projectId` and `previewId`. Use `preview_layout` with a full unsaved `layout` or a saved `variantId` for client-side previews.
+Follow the [editor workflow](editor.md) for catalog choices, scoped changes and focused previews. For revisions inspect the JPEG returned by `edit_design`. For saved sets use `preview_screenshot_set`. Resume with `get_screenshot_preview` using only `projectId` and `previewId`. Use `preview_layout` with a full unsaved `layout` or a saved `variantId` for client-side previews.
 
 Use `model3D` for new devices and frame changes. Choose a catalog model and finish, with all three rotations set to zero for a straight-on view. Phones can also use a calibrated `handheld-<id>` pose. Use `variant3D: "none"` for frameless UI. Keep existing Classic 2D frames on unrelated edits. Never add one by clearing `model3D`, using `flat`, or supplying a device ID alone.
 
@@ -43,9 +43,9 @@ After selection, apply [custom art direction](custom-screenshots.md) as requeste
 
 - **Legacy editing only when sessions are unavailable.** Read `get_editing_reference` for `screenshots` and `get_layout` for the
   exact variant and language. Use `browse_editor_catalog` and `preview_editor_catalog`
-  to browse and visually inspect available 3D device angles/finishes, 82 calibrated
-  handheld poses (164 with `-mirrored`), Widescreen TV, 182 vector design elements
-  (`annotationId`), 31 curated illustration elements (`curatedElementId`), 6 social
+  to browse and visually inspect available 3D device angles/finishes, 100 calibrated
+  handheld poses (200 with `-mirrored`), Widescreen TV, 182 vector design elements
+  (`annotationId`), 31 curated illustration elements (`curatedElementId`), 9 social
   proof presentations, standalone flat UI spotlights, and artwork effects before
   choosing IDs. Use `transform_layout` with its fresh read receipt for scoped changes.
   Use `save_layout` when the edit requires full layouts and preserve the other device
