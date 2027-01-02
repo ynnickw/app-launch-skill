@@ -33,3 +33,5 @@ Tracking, competitors, groups, alerts and the listing plan are separate. Confirm
 For copy, read `inspect_store_listing`, then preview `revise_store_listing` with up to five keywords. Saving creates a draft variant and does not publish. Tracking a keyword does not edit the iOS keywords field.
 
 Store linking, credentials and report imports stay in the dashboard.
+
+For `growth_required`, show available results with their labels and link to dashboardUrl. Use viewArgs with `show_aso_view` once. Do not retry locked requests or guess missing values. Include the known search keyword for competitor ranks when relevant.
