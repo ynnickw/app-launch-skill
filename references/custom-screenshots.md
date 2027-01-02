@@ -168,7 +168,7 @@ Measure a complete detail including units on the actual capture. Give
 `suggest_magnifier` the pixel crop, dimensions of the image measured, device
 `screenshotId` and target width in canvas units. Inspect `spotlights_and_effects`
 and `get_editor_options` for styling. Place the linked node above the device
-with perspective and rotation 0. Check the projected position after pose
+with perspective and rotation 0. Keep it wider than the phone, use `followSource:true` and `overflow:true`, and preview both neighboring screens. Check the projected position after pose
 changes. Compare both versions at store size. Keep the spotlight if it makes
 the feature stand out or easier to read. Reposition or remove it if the two
 copies compete, context disappears or a different element steals attention.
