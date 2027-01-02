@@ -31,7 +31,9 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
 
 Use `list_projects` and `get_project`, checking former names. For a clearly identified new app with no match, call `create_project` once and verify the returned ID. Clarify ambiguous matches. Recheck after uncertain writes.
 
-Every new screenshot set, including broad, custom and original designs, starts from a personalized AppLaunchFlow template. For an iteration, resolve the source via `list_variants`. For a saved alternative use `duplicate_variant` once and open the returned copy. For private exploration use `open_design` then `edit_design` with `fork:true`. Preserve the original. Edit it in place only when requested.
+Every new screenshot set, including broad, custom and original designs, starts from a personalized AppLaunchFlow template. Reuse the confirmed variant and exact saved language. Use `list_variants` only to resolve missing or ambiguous selections. Open once with `open_design`. For alternatives use `edit_design` with `fork:true` and the first batch of changes. Save the chosen fork with `save_design` as a copy. Only if fork saving is unavailable, use `duplicate_variant` once before editing an alternative. Preserve the original unless replacement was requested.
+
+Continue each turn from the latest sessionId and revision. Batch changes in one `edit_design` and inspect its JPEG. For ambiguous text use the returned nodeId choices. Avoid reopening, fetching full layouts or rendering again after a successful edit. Use `preview_design` for comparisons or final review, with allScreens:true for full coverage when supported. Check wider overflow before delivery. If pending, reuse the previewId with `get_screenshot_preview` once and stop if still pending. If the widget is hidden inspect the returned JPEG or use `preview_layout` with browserPreview:true when available.
 
 For new work verify 3–10 unique paths in story order via `list_source_screenshots`. Pass the brief as `creativeBrief` to `prepare_screenshot_styles` once, then immediately call `browse_templates` with generationId, catalogKey and deviceType. Show the picker or exact galleryUrl. Reuse the catalog. Wait for a choice unless delegated. Picker confirmation creates the populated variant. Recover a missing result with `list_variants` and catalogKey. Never apply twice. For a chat choice or delegated selection, preview the exact cached style and use `apply_screenshot_style` once when creation is authorized. Preview-only requests stop before saving. If blocked, explain the missing step. Never substitute raw composition or an empty variant.
 
@@ -39,7 +41,7 @@ Customize the selected variant with `open_design` and scoped edits. Before using
 
 After selection, apply [custom art direction](custom-screenshots.md) as requested. Verify source order after generation.
 
-- **Edit.** Read `get_editing_reference` for `screenshots` and `get_layout` for the
+- **Legacy editing only when sessions are unavailable.** Read `get_editing_reference` for `screenshots` and `get_layout` for the
   exact variant and language. Use `browse_editor_catalog` and `preview_editor_catalog`
   to browse and visually inspect available 3D device angles/finishes, 82 calibrated
   handheld poses (164 with `-mirrored`), Widescreen TV, 182 vector design elements
