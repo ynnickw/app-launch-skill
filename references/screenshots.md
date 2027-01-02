@@ -29,23 +29,16 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
 
 ## Produce in AppLaunchFlow
 
-- **Custom or illustrated set.** Follow [custom screenshots](custom-screenshots.md)
-  when the user wants you to design the set, adapt an example or create a
-  distinct look. Inspect the actual captures, compose and review an unsaved
-  draft, then save only the requested design. Begin each concept from a dashboard template as a loose reference, without the template picker.
-- **Personalized template choices.** Resolve the project and use `list_source_screenshots` to pick 3–7
-  project-relative source paths in story order for the personalized catalog.
-  When only one or two captures are available, make the requested design
-  directly in the editor or capture additional distinct screens for a full set.
-  Call `prepare_screenshot_styles` once when the catalog inputs are ready. Display the returned picker, or call
-  `browse_templates` immediately with the returned `generationId`, `catalogKey`,
-  and matching `deviceType` when the host needs a separate display step.
-  Reopen that catalog for more review. The user's choice in the picker creates
-  the variant. Use `apply_screenshot_style` when the user supplies an explicit
-  template choice outside the picker. Verify the generated screen order and
-  source assignments against the planned story. The catalog can sort source
-  files for caching. After a fresh read, use `transform_layout` with a screen
-  `reorder` operation and the ordered screen IDs if needed.
+Use `list_projects` and `get_project`, checking former names. For a clearly identified new app with no match, call `create_project` once and verify the returned ID. Clarify ambiguous matches. Recheck after uncertain writes.
+
+Every new screenshot set, including broad, custom and original designs, starts from a personalized AppLaunchFlow template. For an iteration, resolve the source via `list_variants`. For a saved alternative use `duplicate_variant` once and open the returned copy. For private exploration use `open_design` then `edit_design` with `fork:true`. Preserve the original. Edit it in place only when requested.
+
+For new work verify 3–10 unique paths in story order via `list_source_screenshots`. Pass the brief as `creativeBrief` to `prepare_screenshot_styles` once, then immediately call `browse_templates` with generationId, catalogKey and deviceType. Show the picker or exact galleryUrl. Reuse the catalog. Wait for a choice unless delegated. Picker confirmation creates the populated variant. Verify it with `list_variants` and never apply twice. For a chat choice or delegated selection, preview the exact cached style and use `apply_screenshot_style` once when creation is authorized. Preview-only requests stop before saving. If blocked, explain the missing step. Never substitute raw composition or an empty variant.
+
+Customize the selected variant with `open_design` and scoped edits. Before using a new font check `list_fonts` with projectId, upload missing supplied font files via `upload_asset` and verify before rendering. Inspect the JPEG before delivery.
+
+After selection, apply [custom art direction](custom-screenshots.md) as requested. Verify source order after generation.
+
 - **Edit.** Read `get_editing_reference` for `screenshots` and `get_layout` for the
   exact variant and language. Use `browse_editor_catalog` and `preview_editor_catalog`
   to browse and visually inspect available 3D device angles/finishes, 82 calibrated

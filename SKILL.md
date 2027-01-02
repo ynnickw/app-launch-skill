@@ -48,8 +48,10 @@ minutes. Anyone with the link can redeem it. Never share it or use a link
 scanner. Inspect each image when `main[data-preview-state="ready"]` appears.
 Disclose approximate fonts or errors. Request a fresh preview after a reload.
 
-For open-ended screenshot creation, follow [Custom screenshots](references/custom-screenshots.md).
-Begin each concept from a dashboard template as a reference, then reshape it freely.
+For every new screenshot set, including open-ended art direction, follow
+[Store screenshots](references/screenshots.md). Start from a personalized
+template or fork an existing variant for iteration. Apply
+[custom art direction](references/custom-screenshots.md) to that base.
 Show two or three visually checked directions and recommend one in plain language.
 Proceed directly for a specific edit or a delegated choice. Inspect actual pixels
 from `review_screenshot_design` or the widget before presenting a design.

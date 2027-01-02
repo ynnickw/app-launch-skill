@@ -2,7 +2,7 @@
 
 Use a test project with real captures and approved assets. Run each prompt in
 a new conversation, once with the skill and once with just the connector.
-Keep drafts unsaved. Record the tool calls, final strip and individual panels.
+Keep drafts unsaved. For new sets verify that personalized generation and the picker precede custom work. For private iterations verify the source variant is unchanged. Record the tool calls, final strip and individual panels.
 Hide these checks from the model being evaluated.
 
 | Prompt | What to inspect |

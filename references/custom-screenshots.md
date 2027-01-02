@@ -3,7 +3,11 @@
 Use this route for an original composition, an illustrated set, a design based
 on the examples, or a brief that gives you art direction. Use the
 [screenshot guide](screenshots.md) for personalized template browsing, edits
-to a saved variant and localization. A custom draft does not need a picker.
+to a saved variant and localization. Every new screenshot set, including broad, custom and original designs, starts from a personalized AppLaunchFlow template. For an iteration, resolve the source via `list_variants`. For a saved alternative use `duplicate_variant` once and open the returned copy. For private exploration use `open_design` then `edit_design` with `fork:true`. Preserve the original. Edit it in place only when requested.
+
+For new work verify 3–10 unique paths in story order via `list_source_screenshots`. Pass the brief as `creativeBrief` to `prepare_screenshot_styles` once, then immediately call `browse_templates` with generationId, catalogKey and deviceType. Show the picker or exact galleryUrl. Reuse the catalog. Wait for a choice unless delegated. Picker confirmation creates the populated variant. Verify it with `list_variants` and never apply twice. For a chat choice or delegated selection, preview the exact cached style and use `apply_screenshot_style` once when creation is authorized. Preview-only requests stop before saving. If blocked, explain the missing step. Never substitute raw composition or an empty variant.
+
+Customize the selected variant with `open_design` and scoped edits. Before using a new font check `list_fonts` with projectId, upload missing supplied font files via `upload_asset` and verify before rendering. Inspect the JPEG before delivery.
 
 ## Decide what the first three screens should prove
 
@@ -21,13 +25,7 @@ of the story. A quiet, consistent sequence can work. No effect is required.
    capture one job. Keep private content and unverified metrics out of the set.
 2. Let the product suggest a visual idea. A recording app might enlarge a
    waveform, while a bird guide could lead with a specimen portrait.
-3. For a gallery draft, call `compose_screenshot_layout` with `{}`. Choose
-   by visual fit and available assets. For a named example, match
-   `galleryExample` to its direction ID (Rook uses `field-guide`). Call again with
-   just `direction` to get a brief for its five panels. Use the brief as a
-   starting point. Change the copy, rhythm, colors and emphasis to suit the app.
-   Keep real UI prominent, especially on the first screen. If a cover needs
-   unavailable art, lead with a device panel or choose another direction.
+3. Apply the brief to the selected template or fork. Keep real UI prominent.
 
 ## Set the art direction once per project
 
@@ -53,12 +51,7 @@ this section.
    treatment or narrative rhythm worth exploring. Keep the project's palette.
    Never copy another app's UI, wording, awards, ratings or claims.
    When authorized, store chosen references in the profile.
-3. Begin each concept from a different dashboard template. The search returns
-   three `startingTemplates` with previews, the templates closest to the
-   matched sets; any template from `compose_screenshot_layout` with `{}` works
-   too. Call `compose_screenshot_layout` with its `templateId` and the
-   project's captures as ordered `sources`. The template is a reference, not a
-   rule. Keep what serves the idea and freely change layout, devices, type,
+3. Refine the selected layout. Keep what serves the idea and freely change layout, devices, type,
    color, elements and rhythm until each concept of the first three screens is
    clearly its own. Vary the idea, not just the color.
    Know the whole toolbox and pick only what the concept needs:
@@ -108,17 +101,14 @@ Use a consistent character, palette and style across scenes. Reuse the first cho
 
 ## Choose the dashboard target and source
 
-- Call `compose_screenshot_layout` with `{}` to see the available templates,
-  directions and formats. Check the exposed schema on older connectors.
+- Read the selected layout before editing.
 - Set `platform` to `ios` or `android` and `device` to `phone`, `tablet`
   (including iPad) or `desktop`. Bind captures from the matching `mobile/`,
   `tablet/` or `desktop/` folder and platform. For an independent canvas
   use its `formatId`, such as `android-tablet-play` or `android-desktop-play`.
   Check the target preview separately. Phone brief dimensions are reference
   coordinates. Recheck copy, device crops and joins on wider canvases.
-- For a dashboard template use `templateId` and ordered `sources`. Replace
-  sample copy and verify the capture order before saving. For a gallery
-  direction use `direction` and `panels`. For an existing draft supply
+- For an existing draft supply
   `layout` with `operations` from `transform_layout` to edit its native layers
   without saving. Omit `formatId` when the layout is already in that format.
 - The dashboard builds the layout. Let its client widget render the preview.
@@ -234,20 +224,8 @@ available paths, supported benefits and the customer's brand colors.
 2. Fix issues in memory, re-preview changed zero-based `screens` and any
    neighbors, then check the full set. For comparison or preview requests,
    stop here. Report missing visual verification if rendering is unavailable.
-3. When saving a new design is requested, check variant capacity and use
-   `create_variant` with `contentType` set to `screenshots` once. Keep its ID.
-   The first variant becomes active automatically. Leave existing variants
-   intact. If saving fails, reuse the same empty target after checking state.
-4. Use `save_layout` with `projectId`, explicit `variantId`, source `language`,
-   `mobileLayout` and `tabletLayout`. Use the exact reviewed Layout or the
-   same compact gallery wrapper for any matching slot. Use `desktopLayout`
-   for desktop. For `formatLayouts`, preserve the complete existing map and
-   replace just the requested key. Omit the map to keep all overrides. For a reviewed iOS phone revision use `mobileLayout: {draft}` if supported. Otherwise send the full reviewed layout. Only for a **new empty iOS variant with no tablet design**,
-   the unused tablet canvas can be
-   `{"template":"default","platform":"ios","canvasWidth":2048,"canvasHeight":2732,"backgroundColor":"#ffffff","screens":[]}`.
-   For existing designs read `get_layout` first, prefer scoped edits, preserve
-   every untouched layout and omit independent format and desktop overrides.
-5. Use `preview_screenshot_set` with the saved variant ID for further inspection.
+3. Save the authorized revision with `save_design` on the selected variant or copy. Verify the saved layout and language.
+4. Use `preview_screenshot_set` with the saved variant ID for further inspection.
    If the host supplies no pixels or snapshot, say so briefly and share the
    editor link. Never repeat a save just to get an image.
    For requested exports check `get_plan_usage` and follow the screenshot
