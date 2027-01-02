@@ -21,7 +21,7 @@ Keep each candidate in memory. Start with a complete Layout from the editing ref
 ## Review the exact selection
 
 - Check the live schema first. On a widget host with app tool calls, add
-  `"review":true` to `preview_layout` or a single `get_graphics_format`.
+  `"review":true` to `preview_layout` or a single `preview_graphics`.
   Immediately call `view_review_snapshot` with exactly the returned `data.review`.
   The widget shares one temporary PNG. Only the uploading user can retrieve
   it once within 15 minutes. Retrieval deletes the PNG immediately.
@@ -101,3 +101,7 @@ For a saved design, call `preview_screenshot_set` with `projectId`, `variantId` 
 Inspect the actual rendering before claiming a visual check. When the widget supplies a snapshot ID, use `view_review_snapshot`. If neither widget nor browser preview works, link the saved design in the dashboard or explain that the unsaved draft could not be inspected. Never repeat a write or export to get a preview. Check typography in the editor if a fallback font appears. Social graphics can still use `render_graphics` in preview mode.
 
 Check the story at thumbnail size and inspect the result for clipped copy, unintended overlaps, frame choice, image assignments and platform overrides. Correct the saved design and recheck. Return the actual editor link and identify any sizes or locales left unverified. Label any separate local concept clearly.
+
+Reuse the exact variant returned on confirmation. For gallery handoffs call `list_variants` with catalogKey (video uses candidateKey as catalogKey). If ambiguous, ask which result. Never guess from the newest variant or repeat a confirmed apply. A private `edit_design` fork defaults to saving a copy. Supply saveAsCopy:false only for an explicitly authorized replacement. If the host lacks saveAsCopy, duplicate the source before editing an alternative.
+
+Inspect the returned edit preview before requesting more renders. Review private video revisions with reviewInput via `review_promo_video` then `view_review_snapshot`.

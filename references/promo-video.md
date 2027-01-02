@@ -43,8 +43,7 @@
   technical output dimensions. Verify the content and file against Apple's
   requirements independently of the preset.
 - **AI promo concepts in AppLaunchFlow.** Use `generate_promo_video` with the project's
-  ordered source captures and the creative direction. Show the returned
-  candidate picker or browser link and let the user choose. Picker confirmation
+  ordered source captures and the creative direction. Poll `get_promo_video_generation` with statusOnly:true while pending. Call `browse_promo_concepts` once with candidateKey or show pickerUrl and let the user choose. Picker confirmation
   saves the chosen variant. Use `apply_promo_video_candidate` only for an
   explicit choice supplied outside the picker. Reuse the current candidates
   when revisiting them. Resume an existing preparation with

@@ -33,7 +33,7 @@ Use `list_projects` and `get_project`, checking former names. For a clearly iden
 
 Every new screenshot set, including broad, custom and original designs, starts from a personalized AppLaunchFlow template. For an iteration, resolve the source via `list_variants`. For a saved alternative use `duplicate_variant` once and open the returned copy. For private exploration use `open_design` then `edit_design` with `fork:true`. Preserve the original. Edit it in place only when requested.
 
-For new work verify 3–10 unique paths in story order via `list_source_screenshots`. Pass the brief as `creativeBrief` to `prepare_screenshot_styles` once, then immediately call `browse_templates` with generationId, catalogKey and deviceType. Show the picker or exact galleryUrl. Reuse the catalog. Wait for a choice unless delegated. Picker confirmation creates the populated variant. Verify it with `list_variants` and never apply twice. For a chat choice or delegated selection, preview the exact cached style and use `apply_screenshot_style` once when creation is authorized. Preview-only requests stop before saving. If blocked, explain the missing step. Never substitute raw composition or an empty variant.
+For new work verify 3–10 unique paths in story order via `list_source_screenshots`. Pass the brief as `creativeBrief` to `prepare_screenshot_styles` once, then immediately call `browse_templates` with generationId, catalogKey and deviceType. Show the picker or exact galleryUrl. Reuse the catalog. Wait for a choice unless delegated. Picker confirmation creates the populated variant. Recover a missing result with `list_variants` and catalogKey. Never apply twice. For a chat choice or delegated selection, preview the exact cached style and use `apply_screenshot_style` once when creation is authorized. Preview-only requests stop before saving. If blocked, explain the missing step. Never substitute raw composition or an empty variant.
 
 Customize the selected variant with `open_design` and scoped edits. Before using a new font check `list_fonts` with projectId, upload missing supplied font files via `upload_asset` and verify before rendering. Inspect the JPEG before delivery.
 
@@ -60,10 +60,7 @@ After selection, apply [custom art direction](custom-screenshots.md) as requeste
   exact frame map for each locale. Use `null` for a frame that should keep its image. Preview again if the
   layout changes. Use a scoped frame edit or the dashboard when the guarded
   apply flow is unavailable.
-- **Review and deliver.** By default in widget hosts, `get_layout`,
-  `transform_layout`, and `save_layout` render client-side in the preview widget
-  and can supply a `snapshotId`. Inspect it with `view_review_snapshot`. Without
-  widget support use `preview_layout` with `browserPreview:true` and open
+- **Review and deliver.** Inspect the JPEG from `edit_design` or `preview_screenshot_set`. For a private browser preview use `preview_layout` with `browserPreview:true` and open
   the private link once in a browser. If both paths fail, share the editor link and disclose the missing visual check. For final files, check `get_plan_usage`.
   If API access or allowance is insufficient, link the requested variant and
   direct the user to **Export** in the dashboard. Otherwise check

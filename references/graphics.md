@@ -32,11 +32,7 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
   In `get_editing_reference` for `socialGraphics`, use the current
   `SOCIAL_FORMATS` definitions for the format IDs, dimensions, and export
   rules. Run `prepare_social_graphics_styles` once with the selected
-  screenshot paths. Most styles take 3–7 captures. The App Store header
-  supports 1–7. For a graphic with too few sources for the picker, compose it
-  in the editor with the assets available. Display the returned picker or call `browse_social_templates`
-  with the prepared `generationId`, `catalogKey`, and primary format when the
-  host needs that display step. The user chooses a style in the picker, which
+  screenshot paths. All formats accept 1–10 captures. Pass primaryFormat and call `browse_social_templates` once with the returned catalogKey and matching format. The user chooses a style in the picker, which
   creates the variant. Use `apply_social_graphics_style` for explicit choices
   passed outside the widget.
 - **Edit or adapt.** Use `get_graphics_format` and its fresh receipt with
@@ -49,10 +45,7 @@ Use `model3D` for new devices and frame changes. Choose a catalog model and fini
   `translate_graphics`. That tool translates layout text. To localize the UI
   inside a graphic, bind the matching screenshot in the target language and
   format. Use targeted edits to preserve a manually composed translation.
-  By default in widget hosts, `get_graphics`, `get_graphics_format`,
-  `save_graphics`, `save_graphics_format`, and `transform_graphics` render
-  client-side in the preview widget and can supply a `snapshotId` for
-  `view_review_snapshot`. Without a widget use `get_graphics_format` with
+  Use `preview_graphics` with review:true and send the returned review object unchanged to `view_review_snapshot`. Inspect the PNG. Without widgets use `get_graphics_format` with
   `browserPreview:true` and inspect the private link locally. Only fall back to server-rendered `render_graphics`
   in preview mode when neither client preview works. For delivery, render in export
   mode and verify the native size and file type for each placement, including

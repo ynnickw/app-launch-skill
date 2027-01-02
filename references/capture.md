@@ -88,4 +88,4 @@ strongest full-screen images in story order to
 `marketing/<locale>/app-store-shortlist/`. Use stable ordered filenames and
 matching filenames in counterpart locales when those captures exist. Keep
 the broader capture set intact. For AppLaunchFlow's personalized screenshots
-and most social catalogs, select 3–7 source images from the shortlist.
+select 3–10 source images. For graphics select 1–10.

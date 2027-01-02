@@ -2,14 +2,14 @@
 
 ## Inspect existing work
 
-Use `get_capabilities` with the project ID for workflows and dashboard links.
+Use `get_capabilities` only for missing context or dashboard links.
 Check the tools exposed by this host before promising a result. Use
 `get_project` for the app brief, linked stores, fonts, platform and device
 counts, access role, missing items and active variants. Verify claims against
 the product. The ready flags and completion percentage are legacy values. Check
 the project hub for publication status by store.
 
-Use `list_variants` for the relevant content type. Each type has its own IDs.
+Use `list_variants` if the target is unclear. Each type has its own IDs.
 
 | Content type | Inspect before editing |
 | --- | --- |
@@ -52,3 +52,5 @@ fresh download links. Cancel only the exact queued job requested with
 For video exports use `get_promo_video_export`. Preserve the original job IDs.
 Check `get_plan_usage` before requesting any new export. If the remaining
 allowance is insufficient, direct the user to Export on the saved design.
+
+For listing edits pass updatedAt as expectedUpdatedAt and inspect the returned text. Reconcile conflicts before retrying. For hosted captures use directFiles with `upload_screenshots`, PUT the bytes privately and verify each path. Retry only missing files.
