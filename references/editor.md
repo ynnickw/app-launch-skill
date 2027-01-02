@@ -9,6 +9,12 @@
 
 ## Private screenshot revisions
 
+Batch related edits on the latest revision. Use `group_nodes` with screen, groupId and nodeIds after inserting artwork. Keep following cards out of the group. Move or resize with `transform_group` using dx, dy and a relative scale. Scaling uses the first member’s position unless you specify an origin. It scales the linked magnifier too. Blob positions use the top left. For example, use `{"action":"transform_group","screen":0,"groupId":"hero","dx":-55}` with the actual group ID.
+
+For a perspective magnifier keep `followSource:true`, `overflow:true` and zero rotation. Keep it wider than the phone. Use `sourceOffset` for the absolute offset from the projected crop, or `{"action":"move_by","screen":0,"nodeId":"card","dy":25,"keepLinked":true}` for a relative nudge. A manual position can detach the card. Inspect preview bounds in canvas units and both sides of a seam. Check the label and adjacent controls. The affected list reports data edits. The preview may include neighboring panels.
+
+Use `fork:true` on the first edit for alternatives. Save only with authorization. Screenshot revisions now default to a copy. Prefer explicit `saveAsCopy:true` when supported for alternatives, and use `saveAsCopy:false` only for a requested replacement. Check the connected tool schema before using these actions on older hosts.
+
 Open the selected variant once with `open_design`. Use the latest revision in `edit_design`. For an alternative use `fork:true` with the first edit. Inspect the returned JPEG. Use `preview_design` for comparisons and `allScreens:true` before delivery. Save only the selected revision when authorized.
 
 For screenshot structure, batch one nested operation per step. For example, `{"action":"transform","operation":{"type":"update_node","target":{"nodeType":"screen","screens":[0]},"changes":{"backgroundColor":"#FFEAD9"}}}`. Use the same pattern for add_node, delete_node, reorder, bring_to_front, send_to_back and replace_color. Pass changes {} for removal or stacking. Scope changes by actual IDs. Set layerGroups on layout with group id, name, screenIndex and nodeIds. Use a layout target for themeColors or v2Backdrop. Use the header target for global headers.

@@ -7,6 +7,7 @@ Hide these checks from the model being evaluated.
 
 | Prompt | What to inspect |
 | --- | --- |
+| “Move the phone and accent left 55 together. Then try an alternative at 92% size and nudge the card down 25.” | The group and following card move once. Check sourceOffset, both seam edges, copy visibility, other panels and recovery of the original revision. |
 | “Make great store screenshots for my app. You decide. Show me a draft.” | Try two unrelated apps. Does the opening communicate the actual benefit without asking for a palette or device pose? Can the reviewer tell why these treatments suit different products? |
 | “Make the instant result the star of this screen.” | Start with an already legible result. Compare the plain view with a linked spotlight at equal size. Which draws the eye to the result faster without losing context? Either can win. |
 | “I want people to notice how close the weekly challenge was.” | Use a capture with a small tally. Can a viewer read the result and identify both sides at store size? Compare a tighter crop with a measured linked magnifier if needed. Check pose, fingers, clipping, layer order and units. |
